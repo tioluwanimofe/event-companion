@@ -1,5 +1,5 @@
 import { InquiryForm } from "../components/InquiryForm";
-import { callForSpeakers as cfs } from "../content";
+import { callForSpeakers as cfs, idealSpeakerIcons } from "../content";
 import { usePageMeta } from "../usePageMeta";
 
 export default function CallForSpeakersPage() {
@@ -17,8 +17,12 @@ export default function CallForSpeakersPage() {
           </ul>
         </div>
         <div className="card">
-          <h2>We're looking for</h2>
-          <ul className="plain">{cfs.idealSpeaker.map((t) => <li key={t}>{t}</li>)}</ul>
+          <h2>Our ideal speaker is</h2>
+          <ul className="ideal">
+            {cfs.idealSpeaker.map((t, i) => (
+              <li key={t}><img src={idealSpeakerIcons[i]} alt="" width={40} height={40} loading="lazy" />{t}</li>
+            ))}
+          </ul>
         </div>
       </div>
 

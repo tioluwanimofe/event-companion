@@ -118,3 +118,14 @@ it("an event the organizer hasn't created yet reads as coming soon, not an error
   expect(await screen.findByRole("heading", { name: "The 2027 program is coming soon" })).toBeInTheDocument();
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
+
+// Tio: "keep some of the picture elements from the old site." The pictures carry names, and the
+// moving rows don't make a screen reader hear each 2025 speaker twice.
+it("the home page shows the old site's partners by name, and each 2025 speaker once to screen readers", () => {
+  fakeApi(EMPTY);
+  openSite("/");
+  expect(screen.getByRole("img", { name: "FBI Cyber" })).toBeInTheDocument();
+  const row = screen.getByRole("region", { name: "CyberDataCon 2025 speakers" });
+  expect(within(row).getAllByText("Tyler Smith")).toHaveLength(2); // drawn twice for the loop...
+  expect(within(row).getAllByText("Tyler Smith", { ignore: "[aria-hidden] *" })).toHaveLength(1); // ...heard once
+});

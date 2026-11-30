@@ -27,10 +27,11 @@ export default function TrackPage() {
     <section className="section section--narrow">
       <Link className="back" to="/tracks">← All tracks</Link>
       <div className="track-head">
-        <TrackIcon icon={track.icon} />
+        <TrackIcon track={track} />
         <h1>{track.name}</h1>
       </div>
       <p className="lead">{track.blurb}</p>
+      {track.photo && <img className="track-photo" src={track.photo} alt="" loading="lazy" />}
       <h2 className="section__title">Sessions</h2>
       {agenda.isPending && <Loading what="sessions" />}
       {agenda.isSuccess && sessions.length === 0 && (

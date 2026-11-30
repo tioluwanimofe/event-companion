@@ -2,7 +2,7 @@
 import { useBooths, useSponsors, type Sponsor, type SponsorTier } from "@cdc/shared";
 import { useState } from "react";
 import { InquiryForm } from "../components/InquiryForm";
-import { config } from "../content";
+import { config, IMG, pastSponsors } from "../content";
 import { usePageMeta } from "../usePageMeta";
 
 const TIER_NAME: Record<SponsorTier, string> = {
@@ -30,8 +30,10 @@ export default function SponsorsPage() {
 
   return (
     <section className="section">
-      <h1>Sponsors</h1>
-      <p className="lead">The premier cybersecurity and data analytics conferences, combined into one. Thank you to the organizations who make it possible.</p>
+      <div className="page-banner" style={{ backgroundImage: `url(${IMG}bg-sponsors-presenter-blue.jpg)` }}>
+        <h1>Sponsors</h1>
+        <p className="lead">The premier cybersecurity and data analytics conferences, combined into one. Thank you to the organizations who make it possible.</p>
+      </div>
 
       {tiers.map(({ tier, list }) => (
         <div key={tier} className="tier">
@@ -40,6 +42,14 @@ export default function SponsorsPage() {
         </div>
       ))}
       {sponsors.isSuccess && tiers.length === 0 && <p>2027 sponsors will be listed here as they sign on.</p>}
+      {!sponsors.isPending && tiers.length === 0 && (
+        <div className="tier">
+          <h2 className="section__title">Our 2025 partners</h2>
+          <ul className="partner-row">
+            {pastSponsors.map((s) => <li key={s.name} className="sponsor"><img src={s.logo} alt={s.name} loading="lazy" /></li>)}
+          </ul>
+        </div>
+      )}
 
       {booths.isSuccess && booths.data.length > 0 && (
         <div className="tier">
