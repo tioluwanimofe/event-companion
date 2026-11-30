@@ -111,3 +111,10 @@ it("unknown addresses get a friendly not-found page", () => {
   openSite("/section-RV4RID76OX");
   expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();
 });
+
+it("an event the organizer hasn't created yet reads as coming soon, not an error", async () => {
+  fakeApi({ ...EMPTY, [`GET /api/events/${SLUG}/agenda`]: { status: 404, body: { detail: `No event with slug '${SLUG}'` } } });
+  openSite("/schedule");
+  expect(await screen.findByRole("heading", { name: "The 2027 program is coming soon" })).toBeInTheDocument();
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+});
