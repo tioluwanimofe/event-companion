@@ -68,10 +68,13 @@ export interface Lead {
   shared_at: string;
 }
 
-/** GET /api/events/{slug}/agenda (AgendaOut) */
+/** A speaker inside an agenda session (SpeakerOut). Public: never an email. */
 export interface Speaker {
+  id: string;
   name: string;
   company: string | null;
+  job_title: string | null;
+  photo_url: string | null;
 }
 
 export type SessionKind = "keynote" | "breakout" | "panel" | "meal" | "networking" | "other";
@@ -89,9 +92,79 @@ export interface AgendaSession {
   speakers: Speaker[];
 }
 
+/** GET /api/events/{slug}/agenda (AgendaOut) */
 export interface Agenda {
   event_slug: string;
   event_name: string;
   timezone: string; // IANA name, e.g. "America/Chicago"
   sessions: AgendaSession[];
+}
+
+// ---- The public website (ADR 0007) ----
+
+/** GET /api/events/{slug} (EventSummaryOut) */
+export interface EventSummary {
+  slug: string;
+  name: string;
+  venue: string | null;
+  timezone: string;
+  starts_at: string;
+  ends_at: string;
+  session_count: number;
+  speaker_count: number;
+}
+
+/** A talk on a speaker's card (SpeakerSessionOut) */
+export interface SpeakerSession {
+  id: string;
+  title: string;
+  track: string | null;
+  room: string | null;
+  starts_at: string;
+  ends_at: string;
+}
+
+/** GET /api/events/{slug}/speakers (SpeakerProfileOut) */
+export interface SpeakerProfile {
+  id: string;
+  name: string;
+  company: string | null;
+  job_title: string | null;
+  photo_url: string | null;
+  bio: string | null;
+  sessions: SpeakerSession[];
+}
+
+export type SponsorTier = "platinum" | "gold" | "silver" | "partner";
+
+/** GET /api/events/{slug}/sponsors (SponsorOut) */
+export interface Sponsor {
+  id: string;
+  name: string;
+  tier: SponsorTier;
+  logo_url: string | null;
+  website_url: string | null;
+}
+
+/** GET /api/events/{slug}/booths (PublicBoothOut): no QR token, ever */
+export interface PublicBooth {
+  id: string;
+  name: string;
+  description: string | null;
+  location_label: string | null;
+}
+
+export type InquiryKind = "question" | "sponsor" | "speaker" | "updates";
+
+/** POST /api/events/{slug}/inquiries (InquiryIn) */
+export interface Inquiry {
+  kind: InquiryKind;
+  name: string;
+  email: string;
+  phone?: string;
+  organization?: string;
+  message?: string;
+  details?: Record<string, string>;
+  /** The spam trap. Always send it empty. */
+  website?: string;
 }

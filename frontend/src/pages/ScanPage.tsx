@@ -9,10 +9,10 @@
 // Only the button does, and only the button's POST makes the person a lead.
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
-import { api, ApiError, signInUrl } from "../api";
+import { api, ApiError, signInUrl } from "@cdc/shared";
 import { friendlyTime } from "../format";
 import { keys } from "../queries";
-import type { ScanResult } from "../types";
+import type { ScanResult } from "@cdc/shared";
 import "./ScanPage.css";
 
 export default function ScanPage() {

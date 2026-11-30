@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router";
 import App from "./App";
 import { queryClient } from "./queries";
+import "@cdc/shared/styles.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
 
