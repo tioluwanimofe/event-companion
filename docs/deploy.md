@@ -65,6 +65,24 @@ flowchart LR
 3. Print a booth's QR code, scan it with your phone, and share. Then check the booth's leads.
 4. Chrome on Android: menu → **Install app**. iPhone Safari: Share → **Add to Home Screen**.
 
+## 6. Netlify: the website, cyberdatacon.com 2.0 (5 min, ADR 0007)
+
+Same repo, **a second Netlify site**. Don't publish it on the real `cyberdatacon.com` address until
+Dr. Simmons has approved it: until then it lives at a `.netlify.app` preview address.
+
+1. **Add new site** → **Import an existing project** → `event-companion` again.
+2. **Base directory**: leave empty. **Package directory**: `site`. Netlify then reads
+   `site/netlify.toml` (build command, `site/dist`, the `/api` forward and the old-link redirects).
+3. Site name e.g. `cyberdatacon-preview` → **https://cyberdatacon-preview.netlify.app**.
+4. Check: the Schedule page loads, and **Have a question?** sends (it appears in
+   `/api/docs` → **GET /api/admin/events/{slug}/inquiries**).
+5. Later, with Dr. Simmons: point `cyberdatacon.com` at this site and `app.cyberdatacon.com` at
+   the app (Netlify → **Domain management**), then update `VITE_APP_URL` in `site/netlify.toml`.
+
+> First deploy after ADR 0007: the app's `netlify.toml` no longer sets `base = "frontend"`
+> (Netlify must install at the repo root so `@cdc/shared` is linked). If the app's Netlify site
+> has **Base directory** = `frontend` typed into its UI settings, clear it.
+
 ## Good to know
 
 - **The free Render server sleeps** after 15 minutes with no visitors. The first visit afterwards
