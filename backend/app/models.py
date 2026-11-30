@@ -8,14 +8,17 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
+    Integer,
     String,
     Text,
     UniqueConstraint,
     func,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -26,6 +29,8 @@ ROLES = ("admin", "booth_owner", "speaker", "attendee")
 ROLE_SOURCES = ("csv_import", "invited", "self")
 SCAN_METHODS = ("qr", "manual")
 SESSION_KINDS = ("keynote", "breakout", "panel", "meal", "networking", "other")
+SPONSOR_TIERS = ("platinum", "gold", "silver", "partner")
+INQUIRY_KINDS = ("question", "sponsor", "speaker", "updates")
 
 
 def _in(column: str, values: tuple[str, ...]) -> str:
@@ -75,6 +80,11 @@ class User(Base):
     is_student: Mapped[bool | None]
     university: Mapped[str | None] = mapped_column(String(200))
     major: Mapped[str | None] = mapped_column(String(200))
+
+    # Public speaker profile, shown on the website's Speakers page (ADR 0007).
+    # Only speakers get these filled in, by the speakers CSV.
+    photo_url: Mapped[str | None] = mapped_column(String(500))
+    bio: Mapped[str | None] = mapped_column(Text)
 
     created_at: Mapped[datetime] = created_at()
 
@@ -252,3 +262,51 @@ class CheckIn(Base):
         ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     checked_in_at: Mapped[datetime] = created_at()
     via: Mapped[str] = mapped_column(String(10), default="qr")
+
+
+# The public website (ADR 0007) ---------------------------------------------
+
+class Sponsor(Base):
+    """A logo on the website's Sponsors page. Loaded by CSV, like booths.
+
+    Not the same as a booth: a company can sponsor without a career booth,
+    and a booth can belong to a university that isn't a sponsor.
+    """
+    __tablename__ = "sponsors"
+    __table_args__ = (
+        UniqueConstraint("event_id", "name"),
+        CheckConstraint(_in("tier", SPONSOR_TIERS), name="tier_valid"),
+    )
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    event_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("events.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(200))
+    tier: Mapped[str] = mapped_column(String(20), default="partner")
+    logo_url: Mapped[str | None] = mapped_column(String(500))
+    website_url: Mapped[str | None] = mapped_column(String(500))
+    sort_order: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class Inquiry(Base):
+    """Someone filled in a form on the website: a question, a sponsor or
+    speaker enquiry, or "send me 2027 updates". Admins read them in /admin.
+
+    `details` holds the extra fields only some forms have (a speaker's talk
+    title and abstract), so a new form field doesn't need a migration.
+    """
+    __tablename__ = "inquiries"
+    __table_args__ = (CheckConstraint(_in("kind", INQUIRY_KINDS), name="kind_valid"),)
+
+    id: Mapped[uuid.UUID] = uuid_pk()
+    event_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("events.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    name: Mapped[str] = mapped_column(String(200))
+    email: Mapped[str] = mapped_column(String(320))
+    phone: Mapped[str | None] = mapped_column(String(40))
+    organization: Mapped[str | None] = mapped_column(String(200))
+    message: Mapped[str | None] = mapped_column(Text)
+    details: Mapped[dict | None] = mapped_column(JSONB)
+    handled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    created_at: Mapped[datetime] = created_at()

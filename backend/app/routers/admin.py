@@ -20,10 +20,11 @@ from app.db import get_db
 from app.agenda import import_agenda
 from app.booths import booth_out, import_booths, qr_png, qr_svg
 from app.csv_utils import CsvFormatError
-from app.models import Booth, BoothOwner, Event, EventRole, User
+from app.models import Booth, BoothOwner, Event, EventRole, Inquiry, User
 from app.registrants import import_registrants
 from app.schemas import (AgendaImportReport, AttendeeOut, BoothOut, EventCreate, EventOut,
-                         ImportReport, ScheduleImportReport)
+                         ImportReport, InquiryOut, ScheduleImportReport)
+from app.website import import_speakers, import_sponsors
 
 # Safety net: even a future route someone forgets to guard needs a signed-in user.
 router = APIRouter(prefix="/admin", tags=["Admin"], dependencies=[Depends(current_user)])
@@ -97,6 +98,34 @@ def import_agenda_csv(slug: str, file: UploadFile = File(..., description="Agend
                       db: Session = Depends(get_db)):
     """Upload the agenda. Times are local to the event. Re-upload to update."""
     return run_import(import_agenda, db, get_event_or_404(db, slug), file)
+
+
+# Website content (ADR 0007) ---------------------------------------------------
+
+@router.post("/events/{slug}/speakers/import", response_model=ScheduleImportReport,
+             dependencies=[Depends(require_event_admin)])
+def import_speakers_csv(slug: str, file: UploadFile = File(..., description="Speakers spreadsheet saved as CSV"),
+                        db: Session = Depends(get_db)):
+    """Upload speaker profiles (title, organization, photo link, bio). Matched by email."""
+    return run_import(import_speakers, db, get_event_or_404(db, slug), file)
+
+
+@router.post("/events/{slug}/sponsors/import", response_model=ScheduleImportReport,
+             dependencies=[Depends(require_event_admin)])
+def import_sponsors_csv(slug: str, file: UploadFile = File(..., description="Sponsors spreadsheet saved as CSV"),
+                        db: Session = Depends(get_db)):
+    """Upload sponsors (tier, logo link, website). Re-upload to update."""
+    return run_import(import_sponsors, db, get_event_or_404(db, slug), file)
+
+
+@router.get("/events/{slug}/inquiries", response_model=list[InquiryOut],
+            dependencies=[Depends(require_event_admin)])
+def list_inquiries(slug: str, kind: str | None = None, db: Session = Depends(get_db)):
+    """What people sent through the website's forms, newest first."""
+    query = select(Inquiry).where(Inquiry.event_id == get_event_or_404(db, slug).id)
+    if kind:
+        query = query.where(Inquiry.kind == kind)
+    return db.scalars(query.order_by(Inquiry.created_at.desc())).all()
 
 
 # Booths --------------------------------------------------------------------

@@ -88,7 +88,8 @@ def test_public_agenda_shows_speakers_without_emails(client, cdc):
     sessions = client.get("/events/cdc/agenda").json()["sessions"]
     panel = next(s for s in sessions if s["title"] == "Panel: Careers in Cyber")
     assert [p["name"] for p in panel["speakers"]] and len(panel["speakers"]) == 3
-    assert all(set(p) == {"name", "company"} for p in panel["speakers"])
+    # ADR 0007 added id, title and photo for the website. Still never an email.
+    assert all(set(p) == {"id", "name", "company", "job_title", "photo_url"} for p in panel["speakers"])
     assert sessions[0]["title"] == "Breakfast & Registration"  # time order
     assert sessions[0]["kind"] == "meal"                       # "Breakfast" -> meal
 
