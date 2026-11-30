@@ -9,7 +9,10 @@
 /** Settings that differ between your PC and the live site (see .env.example). */
 export const config = {
   eventSlug: (import.meta.env.VITE_EVENT_SLUG as string | undefined) ?? "cyberdatacon-2027",
-  appUrl: (import.meta.env.VITE_APP_URL as string | undefined) ?? "http://localhost:5173",
+  // A build on someone's PC (npx netlify deploy) doesn't read netlify.toml, so the live
+  // fallback lives here too: the app's real address until app.cyberdatacon.com exists.
+  appUrl: (import.meta.env.VITE_APP_URL as string | undefined)
+    ?? (import.meta.env.PROD ? "https://cyberdatacon-companion.netlify.app" : "http://localhost:5173"),
   // Registration stays in Dr. Simmons's CRM for now (requirements, 2026-10-05).
   ticketsUrl: "https://www.cyberdatacon.com/order-form36453254",
 };
