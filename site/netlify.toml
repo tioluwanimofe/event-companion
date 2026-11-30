@@ -1,0 +1,39 @@
+# Netlify: the public website (ADR 0007). A SECOND Netlify site from the same repo.
+# In Netlify: Base directory = (empty, the repo root), Package directory = site.
+# Netlify then runs `npm install` at the root, which links @cdc/shared for us.
+[build]
+  command = "npm run build -w site"
+  publish = "site/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_EVENT_SLUG = "cyberdatacon-2027"
+  VITE_APP_URL = "https://app.cyberdatacon.com"
+
+# 🧠 Same one-address rule as the app: the site's forms and schedule call /api/*
+# on cyberdatacon.com, and Netlify forwards them to the same FastAPI on Render.
+[[redirects]]
+  from = "/api/*"
+  to = "https://event-companion-api.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# Old links people bookmarked or shared keep working (fix: real page addresses).
+[[redirects]]
+  from = "/conference-schedule-839793"
+  to = "/schedule"
+  status = 301
+[[redirects]]
+  from = "/call-for-speakers-page"
+  to = "/call-for-speakers"
+  status = 301
+[[redirects]]
+  from = "/order-form36453254"
+  to = "/tickets"
+  status = 301
+
+# Every other path (/about, /speakers...) is a React page.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
