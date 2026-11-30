@@ -148,7 +148,7 @@ address { font-style: normal; margin-bottom: 14px; }
 .banner-photo { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); margin: 8px 0 20px; }
 .page-banner { margin: -40px -16px 12px; padding: 56px 16px 40px; background-size: cover; background-position: center 30%; border-radius: 0 0 var(--radius) var(--radius); box-shadow: inset 0 -120px 80px -40px var(--ground); }
 .page-banner .lead { color: var(--ink); }
-.track-photo { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); margin: 4px 0 8px; }
+.track-photo { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); margin: 18px 0 8px; }
 .partner-row { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .partner-row .sponsor { transition: transform .2s; }
 .partner-row .sponsor:hover { transform: translateY(-3px); }
@@ -243,6 +243,16 @@ a.sponsor:hover { border-color: var(--accent); }
   .ask { right: 12px; bottom: 12px; }
   .ask__toggle { min-height: 42px; padding: 0 16px; font-size: 15px; }
 }
+
+/* FAQ: each question opens in place */
+.faq { display: grid; gap: 10px; }
+.faq__item summary { cursor: pointer; font: 700 18px var(--f-display); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq__item summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; transition: transform .2s; }
+.faq__item[open] summary::after { transform: rotate(45deg); }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item p { margin: 10px 0 0; color: var(--ink-2); }
+.faq__item:hover { border-color: var(--accent); }
+.sponsor-cta { margin-top: 16px; }
 
 /* People who ask their system for less motion get none: no drift, no reveals, no moving rows. */
 @media (prefers-reduced-motion: reduce) {

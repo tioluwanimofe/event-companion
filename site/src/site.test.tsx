@@ -59,17 +59,17 @@ it("the schedule filters by the track in the address", async () => {
   expect(screen.getByRole("button", { name: "IoT" })).toHaveAttribute("aria-pressed", "true");
 });
 
-it("before the program is out, the schedule says so and points to 2025", async () => {
+it("before the program is out, the schedule says so and points to past conferences", async () => {
   fakeApi(EMPTY);
   openSite("/schedule");
   expect(await screen.findByRole("heading", { name: "The 2027 program is coming soon" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "See the 2025 program" })).toHaveAttribute("href", "/2025");
+  expect(screen.getByRole("link", { name: "See the previous program" })).toHaveAttribute("href", "/past-conferences");
 });
 
-it("before speakers are announced, the speakers page shows the 2025 lineup as clear cards", async () => {
+it("before speakers are announced, the speakers page shows past speakers as clear cards", async () => {
   fakeApi(EMPTY);
   openSite("/speakers");
-  expect(await screen.findByRole("heading", { name: "2025 speakers" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Past speakers" })).toBeInTheDocument();
   const card = screen.getByRole("article", { name: "Tyler Smith" });
   expect(within(card).getByText("United States Secret Service")).toBeInTheDocument();
   expect(within(card).getByText("Emerging trends in cyberspace")).toBeInTheDocument();
@@ -97,13 +97,14 @@ it("a speaker proposal puts the talk fields in details", async () => {
   await userEvent.type(within(form).getByLabelText("Name *"), "Ada Morgan");
   await userEvent.type(within(form).getByLabelText("Email *"), "ada@example.com");
   await userEvent.type(within(form).getByLabelText("Talk title *"), "Zero Trust on a Budget");
+  await userEvent.selectOptions(within(form).getByLabelText("Track you'd like to speak in *"), "Penetration Testing");
   await userEvent.selectOptions(within(form).getByLabelText("Topic *"), "Ethical hacking");
   await userEvent.type(within(form).getByLabelText("Talk description *"), "How small teams do it.");
   await userEvent.click(within(form).getByRole("button", { name: "Send my proposal" }));
 
   expect(await within(form).findByText(/Proposal received/)).toBeInTheDocument();
   const sent = calls.find((c) => c.key.startsWith("POST"))!;
-  expect(sent.body).toMatchObject({ kind: "speaker", details: { talk_title: "Zero Trust on a Budget", topic: "Ethical hacking" } });
+  expect(sent.body).toMatchObject({ kind: "speaker", details: { talk_title: "Zero Trust on a Budget", track: "Penetration Testing", topic: "Ethical hacking" } });
 });
 
 it("unknown addresses get a friendly not-found page", () => {
@@ -125,7 +126,45 @@ it("the home page shows the old site's partners by name, and each 2025 speaker o
   fakeApi(EMPTY);
   openSite("/");
   expect(screen.getByRole("img", { name: "FBI Cyber" })).toBeInTheDocument();
-  const row = screen.getByRole("region", { name: "CyberDataCon 2025 speakers" });
+  const row = screen.getByRole("region", { name: "Past speakers" });
   expect(within(row).getAllByText("Tyler Smith")).toHaveLength(2); // drawn twice for the loop...
   expect(within(row).getAllByText("Tyler Smith", { ignore: "[aria-hidden] *" })).toHaveLength(1); // ...heard once
+});
+
+// Dr. Simmons (review, 2026-11-30): "2025" made it look like 2026 was skipped.
+it("past conferences live at /past-conferences, and the old /2025 address still lands there", async () => {
+  fakeApi(EMPTY);
+  openSite("/2025");
+  expect(await screen.findByRole("heading", { level: 1, name: "Past conferences" })).toBeInTheDocument();
+});
+
+it("About is the first menu item", () => {
+  fakeApi(EMPTY);
+  openSite("/");
+  const nav = screen.getByRole("navigation", { name: "Main" });
+  expect(within(nav).getAllByRole("link")[0]).toHaveTextContent("About");
+});
+
+// Dr. Simmons: a "request to speak" button on each track that opens the form with that track chosen.
+it("Request to speak on a track page opens the speaker form with that track already chosen", async () => {
+  fakeApi(EMPTY);
+  openSite("/tracks/healthcare");
+  await userEvent.click(screen.getByRole("link", { name: "Request to speak in Healthcare" }));
+  const form = (await screen.findByRole("heading", { name: "Propose a talk" })).closest(".card") as HTMLElement;
+  expect(within(form).getByLabelText("Track you'd like to speak in *")).toHaveValue("Healthcare");
+});
+
+it("the sponsors page links to the sponsor form above and below the logos", () => {
+  fakeApi(EMPTY);
+  openSite("/sponsors");
+  const links = screen.getAllByRole("link", { name: "Become a sponsor" });
+  expect(links).toHaveLength(2);
+  for (const l of links) expect(l).toHaveAttribute("href", "#become-a-sponsor");
+});
+
+it("the FAQ answers the basics and still lets you ask", () => {
+  fakeApi(EMPTY);
+  openSite("/faq");
+  expect(screen.getByText("How can I speak?")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Send question" })).toBeInTheDocument();
 });

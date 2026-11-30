@@ -3,11 +3,11 @@ import { past2025 } from "../content";
 import { usePageMeta } from "../usePageMeta";
 
 export default function ArchivePage() {
-  usePageMeta("CyberDataCon 2025", "The CyberDataCon 2025 program and speakers.");
+  usePageMeta("Past conferences", "Programs and speakers from previous CyberDataCon conferences.");
   return (
     <section className="section">
-      <h1>CyberDataCon 2025</h1>
-      <p className="lead">{past2025.date} at Lipscomb University.</p>
+      <h1>Past conferences</h1>
+      <p className="lead">A look back at our most recent conference: {past2025.date}, at Lipscomb University.</p>
       <div className="archive">
         <div>
           <h2 className="section__title">Program</h2>

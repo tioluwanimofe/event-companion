@@ -31,6 +31,7 @@ export default function TrackPage() {
         <h1>{track.name}</h1>
       </div>
       <p className="lead">{track.blurb}</p>
+      <Link className="button button--hot" to={`/call-for-speakers?track=${encodeURIComponent(track.name)}#propose`}>Request to speak in {track.name}</Link>
       {track.photo && <img className="track-photo" src={track.photo} alt="" loading="lazy" />}
       <h2 className="section__title">Sessions</h2>
       {agenda.isPending && <Loading what="sessions" />}

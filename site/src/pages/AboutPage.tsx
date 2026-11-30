@@ -16,7 +16,7 @@ export default function AboutPage() {
       <p>{about.host}</p>
       <div className="row">
         <Link className="button button--hot" to="/tickets">Get tickets</Link>
-        <Link className="button button--ghost" to="/2025">Look back at 2025</Link>
+        <Link className="button button--ghost" to="/past-conferences">Look back at previous conferences</Link>
       </div>
     </section>
   );

@@ -1,9 +1,10 @@
-import { Link, Route, Routes } from "react-router";
+import { Link, Navigate, Route, Routes } from "react-router";
 import { Layout } from "./components/Layout";
 import AboutPage from "./pages/AboutPage";
 import ArchivePage from "./pages/ArchivePage";
 import CallForSpeakersPage from "./pages/CallForSpeakersPage";
 import ContactPage from "./pages/ContactPage";
+import FaqPage from "./pages/FaqPage";
 import HomePage from "./pages/HomePage";
 import LocationPage from "./pages/LocationPage";
 import SchedulePage from "./pages/SchedulePage";
@@ -30,7 +31,10 @@ export default function App() {
         <Route path="about" element={<AboutPage />} />
         <Route path="tickets" element={<TicketsPage />} />
         <Route path="contact" element={<ContactPage />} />
-        <Route path="2025" element={<ArchivePage />} />
+        <Route path="faq" element={<FaqPage />} />
+        <Route path="past-conferences" element={<ArchivePage />} />
+        {/* The old address still works (links already shared) */}
+        <Route path="2025" element={<Navigate to="/past-conferences" replace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

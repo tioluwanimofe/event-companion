@@ -9,6 +9,8 @@ export interface ExtraField {
   type?: "text" | "textarea" | "select";
   options?: string[];
   required?: boolean;
+  /** Pre-filled answer, e.g. the track when you came from a track page */
+  defaultValue?: string;
 }
 
 /**
@@ -64,7 +66,7 @@ export function InquiryForm({ kind, submitLabel, extra = [], askMessage = true, 
         {extra.map((f) => field(f.name, f.label + (f.required ? " *" : ""),
           f.type === "textarea" ? <textarea id={`${id}-${f.name}`} name={f.name} rows={4} required={f.required} />
           : f.type === "select" ? (
-            <select id={`${id}-${f.name}`} name={f.name} required={f.required} defaultValue="">
+            <select id={`${id}-${f.name}`} name={f.name} required={f.required} defaultValue={f.defaultValue ?? ""}>
               <option value="" disabled>Choose one</option>
               {f.options?.map((o) => <option key={o}>{o}</option>)}
             </select>

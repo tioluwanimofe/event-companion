@@ -26,7 +26,7 @@ export default function SchedulePage() {
       {agenda.isError && !notCreated && (
         <>
           <Problem message={agenda.error.message} />
-          <p><Link to="/2025">See the 2025 program</Link> while we fix this.</p>
+          <p><Link to="/past-conferences">See the previous program</Link> while we fix this.</p>
         </>
       )}
       {empty && (
@@ -35,7 +35,7 @@ export default function SchedulePage() {
           <p>Speakers and sessions are being confirmed. Want to know when it's posted?</p>
           <div className="row">
             <Link className="button" to="/contact?updates=1">Get 2027 updates</Link>
-            <Link className="button button--ghost" to="/2025">See the 2025 program</Link>
+            <Link className="button button--ghost" to="/past-conferences">See the previous program</Link>
           </div>
         </div>
       )}
