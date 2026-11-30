@@ -50,3 +50,5 @@ Note: the old site's track icons don't match their labels visually (e.g. a rocke
 | `ideal-speaker-accessible-approachable.png` | 512x512 | 18 | call-for-speakers | "Our ideal speaker is" - Accessible and Approachable | Black line icon: open padlock with a person | <https://assets.cdn.filesafe.space/CW6WTVl1S1pLGrnLnW97/media/673253d2b8d40641d085bcd2.png> |  |
 | `ideal-speaker-privacy-advocate.png` | 512x512 | 19 | call-for-speakers | "Our ideal speaker is" - Advocate for Cybersecurity and Data Privacy | Black icon: shield with a padlock inside an orbit | <https://assets.cdn.filesafe.space/CW6WTVl1S1pLGrnLnW97/media/673253d570d7a38b81179570.png> |  |
 | `ideal-speaker-long-term-partner.png` | 512x512 | 27 | call-for-speakers | "Our ideal speaker is" - Long-term Partner | Black line icon: contract with handshake and a clock | <https://assets.cdn.filesafe.space/CW6WTVl1S1pLGrnLnW97/media/673253d810caceef0d7d212f.png> |  |
+
+**Web sizes (2026-11-30):** the large files were re-saved smaller for the website (speaker photos 480 px, wide logo 1600 px, backgrounds 1600 px). The sizes in the table above are the originals.
