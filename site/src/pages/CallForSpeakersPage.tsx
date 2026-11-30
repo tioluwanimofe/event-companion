@@ -1,9 +1,14 @@
 import { InquiryForm } from "../components/InquiryForm";
-import { callForSpeakers as cfs, idealSpeakerIcons } from "../content";
+import { useSearchParams } from "react-router";
+import { callForSpeakers as cfs, idealSpeakerIcons, tracks } from "../content";
 import { usePageMeta } from "../usePageMeta";
 
 export default function CallForSpeakersPage() {
   usePageMeta("Call for speakers", "Propose a talk for CyberDataCon 2027: breakouts, tool trainings and keynotes on cybersecurity and data analytics.");
+  // "Request to speak" on a track page links here with ?track=Healthcare, so the track is already chosen.
+  const [params] = useSearchParams();
+  const trackNames = tracks.map((t) => t.name);
+  const chosenTrack = trackNames.find((n) => n === params.get("track"));
   return (
     <section className="section section--narrow">
       <h1>Call for speakers</h1>
@@ -35,6 +40,7 @@ export default function CallForSpeakersPage() {
           extra={[
             { name: "position", label: "Position / title" },
             { name: "talk_title", label: "Talk title", required: true },
+            { name: "track", label: "Track you'd like to speak in", type: "select", options: trackNames, required: true, defaultValue: chosenTrack },
             { name: "topic", label: "Topic", type: "select", options: cfs.topics, required: true },
             { name: "format", label: "Format", type: "select", options: cfs.formats.map((f) => f.name) },
             { name: "abstract", label: "Talk description", type: "textarea", required: true },

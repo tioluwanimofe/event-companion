@@ -56,6 +56,20 @@ Things to know:
   they're the brand's; Dr. Simmons may want new ones.
 - Fixed the spelling of "Bryan F. Thornton" in the 2025 archive.
 
+## Round 3: Dr. Simmons's review (2026-11-30)
+
+He approved the design ("Looks great", "The design is cool") and asked for these changes. He wants
+the call for speakers live first, so he can start marketing it.
+
+| He asked | Done | Where |
+|---|---|---|
+| Don't say "Look back on 2025": with no 2026 conference, it reads like a skipped year | Every link and heading now says **previous / past conferences**. The page moved to `/past-conferences`, and `/2025` still lands there | `App.tsx`, `ArchivePage.tsx`, Home, Schedule, Speakers, About, footer |
+| Move About to the front | About is the first menu item | `components/Layout.tsx` (`NAV`) |
+| A "request to speak" button on each track, opening the form with that track chosen | Each track page has **Request to speak in {track}**. It opens `/call-for-speakers?track=…#propose` with a new "Track you'd like to speak in" dropdown already set | `TrackPage.tsx`, `CallForSpeakersPage.tsx`, `InquiryForm.tsx` (`defaultValue`) |
+| Sponsor logos, with a "Become a sponsor" link above and below | A button in the banner above the logos and another one below them. Both jump to the form | `SponsorsPage.tsx` |
+| An FAQ is better than a chatbot for an event | New `/faq` page, built only from facts already on the site. "Still have a question?" form at the bottom. The question box links to it | `FaqPage.tsx`, `QuestionWidget.tsx` |
+| The app link was broken in the demo | It pointed at `app.cyberdatacon.com`, which doesn't exist yet. Now it points at the app's real Netlify address | `site/netlify.toml` |
+
 ## Needs Dr. Simmons / Tio before going live
 
 1. **Copy review:** the About text, track descriptions and ticket page were rewritten in plain

@@ -99,11 +99,11 @@ export default function HomePage() {
       <section className="section section--flush">
         <Reveal>
           <div className="section__head">
-            <h2 className="section__title">Who spoke in 2025</h2>
-            <Link to="/2025">The 2025 program →</Link>
+            <h2 className="section__title">Past speakers</h2>
+            <Link to="/past-conferences">Previous conferences →</Link>
           </div>
         </Reveal>
-        <Marquee label="CyberDataCon 2025 speakers" seconds={55}>
+        <Marquee label="Past speakers" seconds={55}>
           {past2025.speakers.map((s) => (
             <figure key={s.id} className="face">
               <img src={s.photo_url!} alt="" loading="lazy" width={96} height={96} />
@@ -126,7 +126,7 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <Reveal><h2 className="section__title">Our 2025 partners</h2></Reveal>
+        <Reveal><h2 className="section__title">Past partners</h2></Reveal>
         <Reveal>
           <ul className="partner-row">
             {pastSponsors.map((s) => (

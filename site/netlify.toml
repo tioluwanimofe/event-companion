@@ -8,7 +8,9 @@
 [build.environment]
   NODE_VERSION = "22"
   VITE_EVENT_SLUG = "cyberdatacon-2027"
-  VITE_APP_URL = "https://app.cyberdatacon.com"
+  # The app's real address today. Switch to https://app.cyberdatacon.com once that domain is set up
+  # (until then, links to app.cyberdatacon.com go nowhere, as Dr. Simmons saw in the demo).
+  VITE_APP_URL = "https://cyberdatacon-companion.netlify.app"
 
 # 🧠 Same one-address rule as the app: the site's forms and schedule call /api/*
 # on cyberdatacon.com, and Netlify forwards them to the same FastAPI on Render.

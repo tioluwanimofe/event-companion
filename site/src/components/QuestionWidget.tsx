@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { InquiryForm } from "./InquiryForm";
 
@@ -27,7 +28,7 @@ export function QuestionWidget() {
             <h2 id="ask-title">Have a question?</h2>
             <button className="icon-button" type="button" aria-label="Close" onClick={() => setOpen(false)}>✕</button>
           </div>
-          <p className="fineprint">Ask anything about CyberDataCon. The organizers reply by email.</p>
+          <p className="fineprint">The quick answers are in the <Link to="/faq" onClick={() => setOpen(false)}>FAQ</Link>. Otherwise, ask here and the organizers reply by email.</p>
           <InquiryForm kind="question" submitLabel="Send question" askOrganization={false} messageLabel="Your question"
             compact done={<><strong>Thanks, we got it.</strong> We'll reply by email soon.</>} />
         </div>

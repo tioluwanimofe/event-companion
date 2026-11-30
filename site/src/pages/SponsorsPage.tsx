@@ -33,6 +33,7 @@ export default function SponsorsPage() {
       <div className="page-banner" style={{ backgroundImage: `url(${IMG}bg-sponsors-presenter-blue.jpg)` }}>
         <h1>Sponsors</h1>
         <p className="lead">The premier cybersecurity and data analytics conferences, combined into one. Thank you to the organizations who make it possible.</p>
+        <a className="button button--hot" href="#become-a-sponsor">Become a sponsor</a>
       </div>
 
       {tiers.map(({ tier, list }) => (
@@ -44,12 +45,14 @@ export default function SponsorsPage() {
       {sponsors.isSuccess && tiers.length === 0 && <p>2027 sponsors will be listed here as they sign on.</p>}
       {!sponsors.isPending && tiers.length === 0 && (
         <div className="tier">
-          <h2 className="section__title">Our 2025 partners</h2>
+          <h2 className="section__title">Past partners</h2>
           <ul className="partner-row">
             {pastSponsors.map((s) => <li key={s.name} className="sponsor"><img src={s.logo} alt={s.name} loading="lazy" /></li>)}
           </ul>
         </div>
       )}
+
+      <p className="sponsor-cta"><a className="button" href="#become-a-sponsor">Become a sponsor</a></p>
 
       {booths.isSuccess && booths.data.length > 0 && (
         <div className="tier">

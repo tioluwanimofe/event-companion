@@ -7,13 +7,13 @@ import { Wordmark } from "./Wordmark";
 // 🧠 Real page addresses: /about, /schedule, /speakers... instead of the old
 // "/#section-RV4RID76OX". You can bookmark them, share them, and see where you are.
 export const NAV = [
+  { to: "/about", label: "About" }, // Dr. Simmons: About comes first
   { to: "/schedule", label: "Schedule" },
   { to: "/speakers", label: "Speakers" },
   { to: "/tracks", label: "Tracks" },
   { to: "/sponsors", label: "Sponsors" },
   { to: "/location", label: "Location" },
   { to: "/call-for-speakers", label: "Call for speakers" },
-  { to: "/about", label: "About" },
 ];
 
 /** A new page starts at the top, like a normal website (React Router doesn't do this for you). */
@@ -66,8 +66,9 @@ export function Layout() {
           <nav aria-label="Footer">
             <ul className="footer__links">
               {NAV.map((item) => <li key={item.to}><Link to={item.to}>{item.label}</Link></li>)}
+              <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/contact">Contact</Link></li>
-              <li><Link to="/2025">CyberDataCon 2025</Link></li>
+              <li><Link to="/past-conferences">Past conferences</Link></li>
               <li><a href={config.appUrl}>Event Companion app</a></li>
             </ul>
           </nav>

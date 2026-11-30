@@ -24,7 +24,7 @@ export default function SpeakersPage() {
       {(speakers.isError || (speakers.isSuccess && speakers.data.length === 0)) && (
         <>
           <p className="lead">The 2027 lineup is announced soon. <Link to="/call-for-speakers">Want to speak?</Link></p>
-          <h2 className="section__title">2025 speakers</h2>
+          <h2 className="section__title">Past speakers</h2>
           <div className="grid grid--2">
             {past2025.speakers.map((s) => <SpeakerCard key={s.id} speaker={s} />)}
           </div>
