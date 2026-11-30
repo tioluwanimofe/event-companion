@@ -1,0 +1,19 @@
+{
+  "name": "@cdc/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Code the Event Companion app and the CyberDataCon website both use (ADR 0007).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/components/shared.css"
+  },
+  "scripts": {
+    "test": "vitest",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.0.0",
+    "react": "^19.0.0"
+  }
+}

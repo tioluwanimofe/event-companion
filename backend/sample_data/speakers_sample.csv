@@ -1,0 +1,5 @@
+Name,Email,Title,Organization,Photo,Bio
+Priya Raman,priya.raman@example.com,Director of Product Security,Meridian Health,https://images.example.com/priya.jpg,Priya leads the team that tests connected medical devices before they reach patients.
+Marcus Oyelaran,marcus.oyelaran@example.com,Principal IoT Researcher,Northwind Labs,,
+Dr. Kemi Adeyemi,kemi.adeyemi@example.com,Assistant Professor,Lipscomb University,javascript:alert(1),Kemi teaches the next generation of defenders.
+Typo Person,not-an-email,,,,

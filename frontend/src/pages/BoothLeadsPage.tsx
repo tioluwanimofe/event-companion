@@ -2,11 +2,11 @@
 // Booth staff keep this open during the event, so it refreshes itself.
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
-import { api, leadsCsvUrl } from "../api";
+import { api, leadsCsvUrl } from "@cdc/shared";
 import { SignInPrompt } from "../components";
 import { friendlyTime } from "../format";
 import { keys, useMe, useMyBooths } from "../queries";
-import type { Lead } from "../types";
+import type { Lead } from "@cdc/shared";
 
 const REFRESH_EVERY_MS = 30_000;
 

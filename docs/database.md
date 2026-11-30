@@ -6,7 +6,7 @@ The current shape of the Event Companion database (PostgreSQL 16).
   real tables from it.
 - **Why it looks like this:** [ADR 0003](decisions/0003-v1-data-model.md). The diagram in the ADR
   is the design as it was *proposed*; this page is the database as it is *now*.
-- **Last updated:** 2026-11-13, at migration `20261020_0001_create_v1_tables`.
+- **Last updated:** 2026-11-30, at migration `20261130_0002_website_tables`.
 
 > **Rule:** any pull request that adds, removes or changes a table or column updates this page
 > in the same PR. If this page and `models.py` disagree, `models.py` wins and this page has a bug.
@@ -29,6 +29,8 @@ erDiagram
     users ||--o{ booth_scans : "makes"
     events ||--o{ check_ins : "records"
     users ||--o{ check_ins : "makes"
+    events ||--o{ sponsors : "has"
+    events ||--o{ inquiries : "receives"
 
     users {
         uuid id PK
@@ -41,6 +43,30 @@ erDiagram
         bool is_student
         varchar university
         varchar major
+        varchar photo_url "speakers only, https:// links"
+        text bio "speakers only"
+        timestamptz created_at
+    }
+    sponsors {
+        uuid id PK
+        uuid event_id FK
+        varchar name "unique per event"
+        varchar tier "platinum, gold, silver, partner"
+        varchar logo_url
+        varchar website_url
+        int sort_order
+    }
+    inquiries {
+        uuid id PK
+        uuid event_id FK
+        varchar kind "question, sponsor, speaker, updates"
+        varchar name
+        varchar email
+        varchar phone
+        varchar organization
+        text message
+        jsonb details "extra form fields"
+        bool handled
         timestamptz created_at
     }
     events {
@@ -133,6 +159,10 @@ another table), and **UK** is a unique column (no two rows may share the value).
 3. **The lead exchange:** `booths`, `booth_owners`, `booth_scans`, `check_ins`. A scan is one row
    in `booth_scans`: *this attendee visited this booth.*
 
+4. **The public website** (ADR 0007): `sponsors` for the Sponsors page, and `inquiries` for
+   every form on the site (questions, sponsor and speaker enquiries, "send me updates").
+   Speakers' photo and bio are two extra columns on `users`, filled by the speakers CSV.
+
 `session_speakers`, `booth_owners` and `event_roles` are **link tables**. They exist only to
 connect two other tables in a many-to-many way.
 
@@ -152,10 +182,12 @@ can't break them.
 | `booths` | `qr_token` is unique | each printed QR code points to exactly one booth |
 | `booth_scans` | (booth, user) can't repeat | a retried scan from a phone that was offline can't create a second lead (idempotent) |
 | `check_ins` | one per (event, user) | you arrive once |
+| `sponsors` | (event, name) can't repeat; `tier` from the allowed list | re-uploading the sheet updates, never duplicates |
+| `inquiries` | `kind` from the allowed list | each form lands in a known pile |
 
 ## What happens on delete
 
-- Deleting an **event** deletes its rooms, sessions, booths, roles, scans and check-ins
+- Deleting an **event** deletes its rooms, sessions, booths, sponsors, inquiries, roles, scans and check-ins
   (`ON DELETE CASCADE`).
 - Deleting a **user** deletes their roles, speaker links, booth-owner links, scans and check-ins.
 - Deleting a **room** does *not* delete its sessions. They just lose their room
@@ -172,3 +204,4 @@ comes back into scope.
 | Date | Migration | Change |
 |---|---|---|
 | 2026-10-20 | `20261020_0001_create_v1_tables` | First ten tables (ADR 0003) |
+| 2026-11-30 | `20261130_0002_website_tables` | `sponsors`, `inquiries`; `users.photo_url`, `users.bio` (ADR 0007) |

@@ -11,6 +11,13 @@ A mobile-first event app for attendees: check in with a QR code, find booths on 
 | [`docs/product-spec.md`](docs/product-spec.md) | Product specification and MVP architecture |
 | [`docs/database.md`](docs/database.md) | Picture (ERD) of the current database, kept up to date in every PR that changes a table |
 | [`index.html`](index.html) | Clickable prototype of the MVP (a single self-contained file) |
+| [`backend/`](backend) | FastAPI + PostgreSQL: the API both front-ends use |
+| [`frontend/`](frontend) | The Event Companion app (React + TypeScript PWA) |
+| [`site/`](site) | **cyberdatacon.com 2.0**, the public conference website ([ADR 0007](docs/decisions/0007-website-and-shared-code.md), [fixes](docs/website-fixes.md)) |
+| [`packages/shared/`](packages/shared) | `@cdc/shared`: API client, types and cards used by both the app and the website |
+
+The JavaScript side is an **npm workspace**: run `npm install` once at the repo root and it
+installs the app, the website and the shared package together. `npm test` runs all their tests.
 
 ## Running the prototype
 

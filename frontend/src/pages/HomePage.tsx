@@ -1,7 +1,7 @@
 // Home: who you are, and your "passport" of booths you've shared with.
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router";
-import { api, signInUrl } from "../api";
+import { api, signInUrl } from "@cdc/shared";
 import { friendlyTime } from "../format";
 import { keys, useMe, useMyBooths } from "../queries";
 

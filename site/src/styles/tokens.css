@@ -1,0 +1,34 @@
+/* CyberDataCon brand tokens (ADR 0007).
+   🧠 The shared cards from @cdc/shared only ever say var(--surface), var(--accent)...
+   The app defines those names in signage orange; the website defines them here in
+   the CyberDataCon navy, cyan and red. That's how one component wears two brands.
+   It's also the fix for "why is the chatbot a different color": every widget on
+   this site, the question box included, is drawn from these same tokens. */
+:root {
+  color-scheme: dark;
+  --f-brand: "Orbitron", "Exo 2", system-ui, sans-serif;
+  --f-display: "Exo 2", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ground: #050D1F;      /* page background: deep navy, like the banner */
+  --surface: #0B1A33;     /* cards */
+  --surface-2: #112441;   /* quieter cards, inputs */
+  --ink: #E9F2FF;
+  --ink-2: #B4C5DE;
+  --ink-3: #8A9EBD;
+  --line: #1F3558;
+  --accent: #2EC5F0;      /* the logo's cyan */
+  --accent-ink: #03121F;
+  --accent-soft: #0B3550;
+  --hot: #E3262F;         /* the logo's red ("DATA") */
+  --hot-ink: #FFFFFF;
+  --ok: #3DDC97;
+  --ok-soft: #0F3A2C;
+  --danger: #FF8A7D;
+  --danger-soft: #3A1715;
+
+  --radius: 14px;
+  --space: 16px;
+  --tap: 48px;
+  --max: 1120px;
+}

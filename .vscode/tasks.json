@@ -1,5 +1,5 @@
 {
-  // One-click buttons for the backend (1-5) and the React app (6-8).
+  // One-click buttons for the backend (1-5), the React app (6-8) and the website (9-10).
   // In VS Code: Terminal menu -> Run Task... -> pick one.
   "version": "2.0.0",
   "options": { "cwd": "${workspaceFolder}/backend" },
@@ -47,11 +47,11 @@
       "problemMatcher": []
     },
     {
-      "label": "6. Install app packages",
-      "detail": "npm install in frontend/ (once, and whenever package.json changes)",
+      "label": "6. Install app + website packages",
+      "detail": "npm install at the repo root: installs the app, the website and @cdc/shared together (ADR 0007)",
       "type": "shell",
       "command": "npm install",
-      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
     {
@@ -64,12 +64,21 @@
       "problemMatcher": []
     },
     {
-      "label": "8. Run app tests",
-      "detail": "Runs the React tests once (Vitest)",
+      "label": "8. Run app + website tests",
+      "detail": "Runs every React test once (Vitest): shared package, app and website",
       "type": "shell",
-      "command": "npx vitest run",
-      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "command": "npm test",
+      "options": { "cwd": "${workspaceFolder}" },
       "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "9. Start the website",
+      "detail": "Runs cyberdatacon.com 2.0 on http://localhost:5174 (start task 3, the API, too)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/site" },
+      "isBackground": true,
       "problemMatcher": []
     },
     {

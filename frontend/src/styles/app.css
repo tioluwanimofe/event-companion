@@ -1,4 +1,5 @@
-/* Shared building blocks used on every page. */
+/* Building blocks used on every page of the app.
+   .card, .eyebrow, .fineprint, .badge, .chip... live in @cdc/shared/styles.css (ADR 0007). */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { color-scheme: light dark; }
@@ -22,18 +23,7 @@ p { margin: 0 0 12px; }
 }
 .page__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: var(--space);
-}
 
-.eyebrow {
-  font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--ink-3); margin-bottom: 4px;
-}
-.fineprint { font-size: 14px; color: var(--ink-3); }
 
 .button {
   display: inline-flex; align-items: center; justify-content: center;
@@ -51,7 +41,6 @@ p { margin: 0 0 12px; }
 .note--ok { background: var(--ok-soft); color: var(--ok); }
 .note--problem { background: var(--danger-soft); color: var(--danger); }
 
-.notes__body { white-space: pre-line; overflow-wrap: anywhere; }
 
 .visits { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 
@@ -76,6 +65,5 @@ p { margin: 0 0 12px; }
 .lead__top h3 { margin: 0; }
 .lead__sub { margin: 2px 0 6px; color: var(--ink-2); }
 .lead__email { color: var(--accent); font-weight: 700; overflow-wrap: anywhere; }
-.where { color: var(--accent); font-weight: 700; margin-bottom: 8px; }
 .agenda-links { display: grid; gap: 10px; margin-bottom: 16px; }
 .agenda-link { width: 100%; min-height: var(--tap); margin-top: 10px; }

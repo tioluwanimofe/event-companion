@@ -1,8 +1,10 @@
 # Netlify: builds and hosts the React app (ADR 0005, ADR 0006).
+# Since ADR 0007 the repo is an npm workspace: Netlify must install at the ROOT
+# (no base directory) so @cdc/shared gets linked, then build just the app.
+# The website is a second Netlify site configured by site/netlify.toml.
 [build]
-  base = "frontend"
-  command = "npm run build"
-  publish = "dist"
+  command = "npm run build -w frontend"
+  publish = "frontend/dist"
 
 [build.environment]
   NODE_VERSION = "22"

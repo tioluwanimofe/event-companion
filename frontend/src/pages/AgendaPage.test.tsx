@@ -8,7 +8,7 @@ const AGENDA = {
   event_slug: "cdc", event_name: "CyberDataCon 2027", timezone: "America/Chicago",
   sessions: [
     { id: "1", title: "Opening keynote", description: "Why data is the new perimeter", track: null, kind: "keynote",
-      room: "Ezell Chapel", building: null, speakers: [{ name: "Chris Simmons", company: "Lipscomb University" }],
+      room: "Ezell Chapel", building: null, speakers: [{ id: "p1", name: "Chris Simmons", company: "Lipscomb University", job_title: null, photo_url: null }],
       starts_at: "2027-04-16T08:30:00-05:00", ends_at: "2027-04-16T09:15:00-05:00" },
     { id: "2", title: "Securing the cloud", description: null, track: "Cloud", kind: "breakout",
       room: "Room 101", building: "Swang", speakers: [], starts_at: "2027-04-16T09:30:00-05:00", ends_at: "2027-04-16T10:00:00-05:00" },
@@ -24,7 +24,8 @@ it("shows the agenda in Nashville time and filters by track", async () => {
   renderPage("/events/:slug/agenda", "/events/cdc/agenda", <AgendaPage />);
 
   expect(await screen.findByRole("heading", { name: "Opening keynote" })).toBeInTheDocument();
-  expect(screen.getByText("Chris Simmons (Lipscomb University)")).toBeInTheDocument();
+  expect(screen.getByText("Chris Simmons")).toBeInTheDocument();
+  expect(screen.getByText("· Lipscomb University")).toBeInTheDocument();
   expect(screen.getByText("Room 101, Swang")).toBeInTheDocument();
   expect(screen.getByText(/All times are CDT/)).toBeInTheDocument();
 

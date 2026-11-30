@@ -1,5 +1,5 @@
 // Small pieces used by more than one page.
-import { signInUrl } from "./api";
+import { signInUrl } from "@cdc/shared";
 
 /** Shown on pages that need you to be signed in. `next` brings you back after Google. */
 export function SignInPrompt({ next, why }: { next: string; why: string }) {

@@ -1,0 +1,84 @@
+/* Styles for the shared components (ADR 0007).
+   🧠 No colors here, only var(--token)s. Each app defines the tokens its own way:
+   the app uses the signage-orange prototype look, the website the CyberDataCon
+   navy/cyan/red. Same card, two brands, zero duplicated CSS. */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+.eyebrow {
+  display: block;
+  font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 4px;
+}
+.fineprint { font-size: 14px; color: var(--ink-3); }
+.where { color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+.notes__body { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* Track filter buttons */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; scrollbar-width: none; }
+.chip {
+  flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 700 15px var(--f-body); cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); }
+.chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+/* Agenda: a time column on the left, sessions that start together stacked on the right. */
+.agenda__day { margin-top: 12px; }
+.agenda__day h2 { position: sticky; top: 0; background: var(--ground); padding: 8px 0; z-index: 1; }
+
+.slot { display: grid; grid-template-columns: 70px 1fr; gap: 8px; margin-bottom: 14px; }
+.slot__time { margin: 14px 0 0; font: 800 14px var(--f-display); font-stretch: 80%; white-space: nowrap; color: var(--ink-2); }
+.slot__sessions { display: grid; gap: 10px; min-width: 0; }
+
+.session h3 { margin: 6px 0 2px; }
+.session p { margin: 0 0 4px; }
+.session__top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.session__where { margin: 0 0 4px; font-size: 15px; }
+.session__speakers { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; color: var(--ink-2); }
+.session__speakers li { display: flex; align-items: center; gap: 10px; }
+.session__speakers strong { color: var(--ink); }
+.session details { margin-top: 6px; }
+.session summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: 15px; }
+
+.session--keynote { border-color: var(--accent); }
+.session--meal, .session--networking, .session--other { background: var(--surface-2); }
+.session--now { border: 2px solid var(--ok); }
+.session--past { opacity: .55; }
+
+.badge {
+  display: inline-block;
+  font: 700 12px var(--f-body); text-transform: uppercase; letter-spacing: .06em;
+  padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+}
+.badge--now { background: var(--ok-soft); color: var(--ok); }
+.badge--track { background: var(--surface-2); color: var(--ink-2); }
+
+/* People */
+.avatar {
+  flex: none; border-radius: 50%; object-fit: cover;
+  background: var(--surface-2); border: 2px solid var(--line);
+}
+.avatar--initials {
+  display: inline-grid; place-items: center;
+  font-family: var(--f-display); font-weight: 800; color: var(--accent);
+}
+
+.speaker-card { display: flex; gap: 16px; align-items: flex-start; }
+.speaker-card__body { min-width: 0; flex: 1; }
+.speaker-card h3 { margin: 2px 0 4px; font-size: 20px; }
+.speaker-card__role { margin: 0 0 10px; color: var(--ink-2); font-size: 15px; line-height: 1.35; }
+.speaker-card__org { color: var(--ink); font-weight: 700; }
+.speaker-card__talk {
+  margin: 0 0 8px; padding: 8px 10px; border-left: 3px solid var(--accent);
+  background: var(--surface-2); border-radius: 0 8px 8px 0; font-weight: 700; line-height: 1.35;
+}
+.speaker-card__talk .eyebrow { margin-bottom: 2px; font-size: 11px; }
+.speaker-card__talk .badge { margin-left: 8px; vertical-align: 2px; }
+.speaker-card__bio summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: 15px; }

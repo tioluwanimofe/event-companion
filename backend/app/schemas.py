@@ -7,6 +7,8 @@ import uuid
 from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from typing import Literal
+
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
@@ -112,9 +114,12 @@ class AgendaImportReport(ScheduleImportReport):
 # Public agenda ---------------------------------------------------------------
 
 class SpeakerOut(BaseModel):
-    """Public: name and company only. No email."""
+    """Public: name, company, title and photo. Never an email."""
+    id: uuid.UUID
     name: str
     company: str | None
+    job_title: str | None = None
+    photo_url: str | None = None
 
 
 class SessionOut(BaseModel):
@@ -222,3 +227,92 @@ class LeadOut(BaseModel):
     university: str | None
     major: str | None
     shared_at: datetime
+
+
+# The public website (ADR 0007) -----------------------------------------------
+
+class EventSummaryOut(BaseModel):
+    """GET /events/{slug}: the facts the website's header and home page need."""
+    slug: str
+    name: str
+    venue: str | None
+    timezone: str
+    starts_at: datetime = Field(description="In the event's local time zone")
+    ends_at: datetime
+    session_count: int
+    speaker_count: int
+
+
+class SpeakerSessionOut(BaseModel):
+    id: uuid.UUID
+    title: str
+    track: str | None
+    room: str | None
+    starts_at: datetime
+    ends_at: datetime
+
+
+class SpeakerProfileOut(BaseModel):
+    """One card on the Speakers page."""
+    id: uuid.UUID
+    name: str
+    company: str | None
+    job_title: str | None
+    photo_url: str | None
+    bio: str | None
+    sessions: list[SpeakerSessionOut]
+
+
+class SponsorOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    name: str
+    tier: str
+    logo_url: str | None
+    website_url: str | None
+
+
+class PublicBoothOut(BaseModel):
+    """A booth as the public sees it. No QR token, no owner emails."""
+    id: uuid.UUID
+    name: str
+    description: str | None
+    location_label: str | None
+
+
+class InquiryIn(BaseModel):
+    """A form on the website. `website` is a honeypot: humans never see it."""
+    kind: Literal["question", "sponsor", "speaker", "updates"]
+    name: str = Field(min_length=1, max_length=200)
+    email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=320)
+    phone: str | None = Field(None, max_length=40)
+    organization: str | None = Field(None, max_length=200)
+    message: str | None = Field(None, max_length=5000)
+    details: dict[str, str] | None = Field(
+        None, description="Extra fields, e.g. a speaker's talk_title and abstract")
+    website: str | None = Field(None, description="Leave empty (spam trap)")
+
+    @field_validator("details")
+    @classmethod
+    def small_details(cls, value: dict[str, str] | None):
+        if value is None:
+            return value
+        if len(value) > 12 or any(len(k) > 50 or len(v) > 5000 for k, v in value.items()):
+            raise ValueError("too many or too long extra fields")
+        return value
+
+
+class InquiryOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    kind: str
+    name: str
+    email: str
+    phone: str | None
+    organization: str | None
+    message: str | None
+    details: dict[str, str] | None
+    handled: bool
+    created_at: datetime
