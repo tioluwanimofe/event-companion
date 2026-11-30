@@ -1,7 +1,7 @@
 // /schedule: the live agenda from the API, drawn with the SAME cards as the app.
 // The track filter lives in the address (?track=IoT), so a track page can link
 // straight to a filtered schedule and people can share that link.
-import { AgendaList, TrackChips, matchesTrack, tracksOf, useAgenda, useNow, zoneLabel } from "@cdc/shared";
+import { AgendaList, ApiError, TrackChips, matchesTrack, tracksOf, useAgenda, useNow, zoneLabel } from "@cdc/shared";
 import { Link, useSearchParams } from "react-router";
 import { Loading, Problem } from "../components/Status";
 import { config } from "../content";
@@ -14,18 +14,22 @@ export default function SchedulePage() {
   const [params, setParams] = useSearchParams();
   const track = params.get("track");
   const setTrack = (t: string | null) => setParams(t ? { track: t } : {}, { replace: true });
+  // 🧠 A 404 here just means the organizer hasn't created the event yet: to a visitor
+  // that's "coming soon", not an error.
+  const notCreated = agenda.error instanceof ApiError && agenda.error.status === 404;
+  const empty = notCreated || (agenda.isSuccess && agenda.data.sessions.length === 0);
 
   return (
     <section className="section section--narrow">
       <h1>Schedule</h1>
       {agenda.isPending && <Loading what="the schedule" />}
-      {agenda.isError && (
+      {agenda.isError && !notCreated && (
         <>
           <Problem message={agenda.error.message} />
           <p><Link to="/2025">See the 2025 program</Link> while we fix this.</p>
         </>
       )}
-      {agenda.isSuccess && agenda.data.sessions.length === 0 && (
+      {empty && (
         <div className="card empty">
           <h2>The 2027 program is coming soon</h2>
           <p>Speakers and sessions are being confirmed. Want to know when it's posted?</p>
