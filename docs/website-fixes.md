@@ -30,12 +30,38 @@ this way: [ADR 0007](decisions/0007-website-and-shared-code.md).
 - Copyright years disagreed (2025 vs 2026) across pages; now one footer, one year.
 - Sponsor logos had no names (empty alt text). Sponsors now come from a CSV with a name for each.
 
+## Round 2: "looks AI-made", so keep the old site's pictures and add motion
+
+Tio's feedback after the first preview: more animation, and more of the original pictures so it
+reads as *cyberdatacon.com improved*, not a new template.
+
+| What | Where |
+|---|---|
+| The old site's own images (39 files, list and sources in `MANIFEST.md`), shrunk for the web: 5.3 MB to 1.8 MB | `site/public/images/old-site/` |
+| Hero: the original "The Awakening" logo over the original waveform banner, which drifts slowly | `pages/HomePage.tsx`, `.hero` in `site.css` |
+| Header: the circuit "D" mark next to the name (turns on hover) | `components/Layout.tsx` |
+| Track tiles use the original track icons | `components/TrackIcon.tsx` |
+| Home: expo photo, a moving row of the 2025 speakers, the campus photo, the 2025 partner logos | `pages/HomePage.tsx`, `components/Marquee.tsx` |
+| Track pages show the old "Security by industry" photos (Healthcare, IoT, Mobile Security) | `pages/TrackPage.tsx` |
+| Location: the campus photo. Sponsors: the presenter banner, and the 2025 partners until 2027 sponsors are in | `pages/LocationPage.tsx`, `pages/SponsorsPage.tsx` |
+| Call for speakers: the "ideal speaker" icons | `pages/CallForSpeakersPage.tsx` |
+| Motion: sections fade up as you scroll, cards lift on hover. **All of it switches off** when someone's device asks for reduced motion | `components/Reveal.tsx`, end of `site.css` |
+
+🧠 **Why the moving row is drawn twice:** to loop forever, the strip holds two identical copies and
+slides by exactly half. The second copy is `aria-hidden`, so a screen reader reads each speaker once
+(a test checks this).
+
+Things to know:
+- The old track icons don't really match their names (a rocket for Healthcare). We kept them because
+  they're the brand's; Dr. Simmons may want new ones.
+- Fixed the spelling of "Bryan F. Thornton" in the 2025 archive.
+
 ## Needs Dr. Simmons / Tio before going live
 
 1. **Copy review:** the About text, track descriptions and ticket page were rewritten in plain
    words from the old site's content. Dr. Simmons should approve the wording.
 2. **2025 speaker photos:** matched to names by their order on the old page. Check each face.
-3. **2025 sponsor names:** the old page only had unnamed logos, so the archive leaves them out.
+3. **2025 partner names:** the old page had unnamed logos. We named them from what the logos say (Smart Seat and Lipscomb School of Computing, FBI Cyber, Cybersecurity Awareness Month, National Cybersecurity Alliance). Check those are right.
 4. **Privacy policy / Legal / Affiliate Agreement:** the old footer links had no content we could
    read. Send the text and they get their own pages.
 5. **Domain:** the site deploys to a `.netlify.app` preview first. Moving `cyberdatacon.com` is

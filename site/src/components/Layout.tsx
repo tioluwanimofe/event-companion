@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
-import { config, site } from "../content";
+import { config, IMG, site } from "../content";
 import { QuestionWidget } from "./QuestionWidget";
 import { Wordmark } from "./Wordmark";
 
@@ -36,6 +36,7 @@ export function Layout() {
         <div className="header__inner">
           {/* The logo IS a link (home), and it looks like one when you hover or focus it. */}
           <Link to="/" className="header__logo" aria-label={`${site.name} home`}>
+            <img className="header__mark" src={`${IMG}logo-cyberdatacon-mark.png`} alt="" width={36} height={36} />
             <Wordmark />
           </Link>
           <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="site-nav"

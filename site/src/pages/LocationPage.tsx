@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { venue } from "../content";
+import { IMG, venue } from "../content";
 import { usePageMeta } from "../usePageMeta";
 
 export default function LocationPage() {
@@ -7,6 +7,7 @@ export default function LocationPage() {
   return (
     <section className="section section--narrow">
       <h1>Location</h1>
+      <img className="banner-photo" src={`${IMG}campus-lipscomb-entrance.jpeg`} alt="The Lipscomb University sign in front of a red-brick campus building" />
       <div className="card">
         <p className="eyebrow">Venue</p>
         <h2>{venue.name}</h2>

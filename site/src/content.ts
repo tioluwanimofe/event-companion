@@ -14,6 +14,9 @@ export const config = {
   ticketsUrl: "https://www.cyberdatacon.com/order-form36453254",
 };
 
+/** Pictures from the original cyberdatacon.com (site/public/images/old-site, see MANIFEST.md). */
+export const IMG = "/images/old-site/";
+
 export const site = {
   name: "CyberDataCon",
   edition: "CyberDataCon 2027",
@@ -44,21 +47,24 @@ export interface Track {
   /** Other spellings the agenda sheet might use for this track */
   aliases: string[];
   blurb: string;
-  icon: "pulse" | "chip" | "phone" | "chain" | "target" | "cap";
+  /** The original site's icon for this track */
+  badge: string;
+  /** A photo for the track page, where the old site had one */
+  photo?: string;
 }
 
 export const tracks: Track[] = [
-  { slug: "healthcare", name: "Healthcare", aliases: ["Health Care"], icon: "pulse",
+  { slug: "healthcare", badge: `${IMG}track-healthcare.png`, photo: `${IMG}industry-healthcare.jpeg`, name: "Healthcare", aliases: ["Health Care"],
     blurb: "Patient data, connected medical devices and the attacks that target hospitals. How healthcare teams stay secure and compliant." },
-  { slug: "iot", name: "IoT", aliases: ["Internet of Things"], icon: "chip",
+  { slug: "iot", badge: `${IMG}track-iot.png`, photo: `${IMG}industry-iot-city.jpg`, name: "IoT", aliases: ["Internet of Things"],
     blurb: "Billions of small connected devices, most of them never patched. Securing sensors, smart buildings and the networks they sit on." },
-  { slug: "mobile-security", name: "Mobile Security", aliases: ["Mobile"], icon: "phone",
+  { slug: "mobile-security", badge: `${IMG}track-mobile-security.png`, photo: `${IMG}industry-mobile-security.jpg`, name: "Mobile Security", aliases: ["Mobile"],
     blurb: "The phone in your pocket holds your bank, your email and your company's data. App security, device management and mobile threats." },
-  { slug: "blockchain", name: "Blockchain", aliases: [], icon: "chain",
+  { slug: "blockchain", badge: `${IMG}track-blockchain.png`, name: "Blockchain", aliases: [],
     blurb: "Beyond the hype: where distributed ledgers actually help security and data integrity, and the scams that ride on crypto." },
-  { slug: "penetration-testing", name: "Penetration Testing", aliases: ["Pen Testing", "Pentesting", "Red Team"], icon: "target",
+  { slug: "penetration-testing", badge: `${IMG}track-penetration-testing.png`, name: "Penetration Testing", aliases: ["Pen Testing", "Pentesting", "Red Team"],
     blurb: "Thinking like an attacker. Red-team practice, tools and techniques for finding weaknesses before someone else does." },
-  { slug: "cyber-education", name: "Cyber Education", aliases: ["Education"], icon: "cap",
+  { slug: "cyber-education", badge: `${IMG}track-cyber-education.png`, name: "Cyber Education", aliases: ["Education"],
     blurb: "Growing the next generation of defenders: teaching, training, careers and the path into cybersecurity." },
 ];
 
@@ -99,9 +105,8 @@ export const callForSpeakers = {
 
 // ---- Archive: CyberDataCon 2025 ---------------------------------------------
 // Kept on the site (not in the database) because it is history: it will never be
-// scanned, filtered or changed. Photos are links to the 2025 site's image CDN.
+// scanned, filtered or changed. Photos are the original site's, saved in public/images/old-site.
 
-const CDN = "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/CW6WTVl1S1pLGrnLnW97/media/";
 
 export interface PastSpeaker {
   id: string;
@@ -115,17 +120,17 @@ export interface PastSpeaker {
 export const past2025 = {
   date: "Friday, September 26, 2025",
   speakers: [
-    { id: "simmons", name: "Dr. Chris Simmons", job_title: "Associate Professor, School of Computing", company: "Lipscomb University", topic: "Host", photo_url: `${CDN}650632a651a217161b7b86ac.jpeg` },
-    { id: "nordstrom", name: "Dr. Steve Nordstrom", job_title: "Associate Dean, School of Computing", company: "Lipscomb University", topic: "Welcome", photo_url: `${CDN}650634c0bfac516311e5f32a.jpeg` },
-    { id: "shandilya", name: "Dr. Vivek Shandilya", job_title: "Assistant Professor, Computer Science", company: "Bowie State University", topic: "Smart recommendation systems", photo_url: `${CDN}6506330c51a21711c37b86ce.jpeg` },
-    { id: "ferebee", name: "Dr. Denise Ferebee", job_title: "Associate Professor, Computer Science", company: "Rust College", topic: "Public interest technology", photo_url: `${CDN}6506330cf5155e1e91d3fa0a.jpeg` },
-    { id: "smith", name: "Tyler Smith", job_title: "Network Intrusion Forensics Analyst", company: "United States Secret Service", topic: "Emerging trends in cyberspace", photo_url: `${CDN}6506330cbfac51f4fbe5f25f.jpeg` },
-    { id: "elmessiry", name: "Dr. Adel ELMessiry", job_title: "President and Co-Founder", company: "AlphaFin, Inc.", topic: "Artificial social engineering", photo_url: `${CDN}6506330cbfac5174d7e5f262.jpeg` },
-    { id: "wagner", name: "Dave Wagner", job_title: "Associate Managing Director", company: "Kroll", topic: "High-stakes intrusions", photo_url: `${CDN}6506330cbfac5127cee5f261.jpeg` },
-    { id: "thorton", name: "Bryan Thorton", job_title: "Director", company: "Net Reactions, LLC", topic: "Forensic science", photo_url: `${CDN}6515c5795cf2e935d466ddcf.png` },
-    { id: "davis", name: "Darius Davis", job_title: "Founder and President", company: "Kascade Security, Inc.", topic: "Red team activities", photo_url: `${CDN}6506330cf5155edc21d3fa0b.jpeg` },
-    { id: "rousseau", name: "Derek Rousseau", job_title: "Special Agent", company: "FBI", topic: "Sextortion, phishing, crypto scams and ransomware", photo_url: `${CDN}650633faf5155e3560d3fa7a.png` },
-    { id: "gray", name: "Madaleine Gray", job_title: "Associate Counsel", company: "NetJets", topic: "Data privacy", photo_url: `${CDN}650633faf5155e10a8d3fa7b.jpeg` },
+    { id: "simmons", name: "Dr. Chris Simmons", job_title: "Associate Professor, School of Computing", company: "Lipscomb University", topic: "Host", photo_url: `${IMG}speaker-chris-simmons.jpeg` },
+    { id: "nordstrom", name: "Dr. Steve Nordstrom", job_title: "Associate Dean, School of Computing", company: "Lipscomb University", topic: "Welcome", photo_url: `${IMG}speaker-steve-nordstrom.jpeg` },
+    { id: "shandilya", name: "Dr. Vivek Shandilya", job_title: "Assistant Professor, Computer Science", company: "Bowie State University", topic: "Smart recommendation systems", photo_url: `${IMG}speaker-vivek-shandilya.jpeg` },
+    { id: "ferebee", name: "Dr. Denise Ferebee", job_title: "Associate Professor, Computer Science", company: "Rust College", topic: "Public interest technology", photo_url: `${IMG}speaker-denise-ferebee.jpeg` },
+    { id: "smith", name: "Tyler Smith", job_title: "Network Intrusion Forensics Analyst", company: "United States Secret Service", topic: "Emerging trends in cyberspace", photo_url: `${IMG}speaker-tyler-smith.jpeg` },
+    { id: "elmessiry", name: "Dr. Adel ELMessiry", job_title: "President and Co-Founder", company: "AlphaFin, Inc.", topic: "Artificial social engineering", photo_url: `${IMG}speaker-adel-elmessiry.jpg` },
+    { id: "wagner", name: "Dave Wagner", job_title: "Associate Managing Director", company: "Kroll", topic: "High-stakes intrusions", photo_url: `${IMG}speaker-dave-wagner.jpeg` },
+    { id: "thornton", name: "Bryan F. Thornton", job_title: "Director", company: "Net Reactions, LLC", topic: "Forensic science", photo_url: `${IMG}speaker-bryan-thornton.jpg` },
+    { id: "davis", name: "Darius Davis", job_title: "Founder and President", company: "Kascade Security, Inc.", topic: "Red team activities", photo_url: `${IMG}speaker-darius-davis.jpeg` },
+    { id: "rousseau", name: "Derek Rousseau", job_title: "Special Agent", company: "FBI", topic: "Sextortion, phishing, crypto scams and ransomware", photo_url: `${IMG}speaker-derek-rousseau-fbi-cyber-logo.png` },
+    { id: "gray", name: "Madaleine Gray", job_title: "Associate Counsel", company: "NetJets", topic: "Data privacy", photo_url: `${IMG}speaker-madaleine-gray.jpeg` },
   ] satisfies PastSpeaker[],
   agenda: [
     { time: "8:30 AM", title: "Continental breakfast", room: "Swang open area" },
@@ -143,3 +148,18 @@ export const past2025 = {
     { time: "3:30 PM", title: "Networking", room: "Swang 108" },
   ],
 };
+
+/** The organizations whose logos were on the original site's Sponsors section. */
+export const pastSponsors = [
+  { name: "Smart Seat and the Lipscomb University School of Computing", logo: `${IMG}sponsor-smart-seat-lipscomb-computing.jpeg` },
+  { name: "FBI Cyber", logo: `${IMG}sponsor-fbi-cyber.png` },
+  { name: "Cybersecurity Awareness Month", logo: `${IMG}sponsor-cybersecurity-awareness-month.png` },
+  { name: "National Cybersecurity Alliance", logo: `${IMG}sponsor-national-cybersecurity-alliance.png` },
+];
+
+/** "Our ideal speaker is…" icons from the original call-for-speakers page, same order as callForSpeakers.idealSpeaker. */
+export const idealSpeakerIcons = [
+  `${IMG}ideal-speaker-experienced-engaging.png`, `${IMG}ideal-speaker-passionate-expert.png`,
+  `${IMG}ideal-speaker-collaborative-partner.png`, `${IMG}ideal-speaker-accessible-approachable.png`,
+  `${IMG}ideal-speaker-privacy-advocate.png`, `${IMG}ideal-speaker-long-term-partner.png`,
+];
