@@ -2,8 +2,7 @@
 
 ## Status
 
-**Proposed**, 2026-11-30. Built on the recommended option (A) so Tio can see it working.
-Tio decides; if he picks B or C, the code moves but the components and API stay the same.
+**Accepted**, 2026-11-30. Tio chose option A (one repo, two apps, a shared package).
 
 ## Context
 
