@@ -78,6 +78,12 @@ Dr. Simmons has approved it: until then it lives at a `.netlify.app` preview add
    `/api/docs` → **GET /api/admin/events/{slug}/inquiries**).
 5. Later, with Dr. Simmons: point `cyberdatacon.com` at this site and `app.cyberdatacon.com` at
    the app (Netlify → **Domain management**), then update `VITE_APP_URL` in `site/netlify.toml`.
+6. **SEO (ADR 0008).** `npm run build -w site` now prerenders every page into `site/dist`
+   (plus `sitemap.xml` and `404.html`). To include the event's date for Google's event listings,
+   build with `PRERENDER_API_URL=https://event-companion-api.onrender.com` once the 2027 event
+   exists in the API. After the domain points here: add `cyberdatacon.com` to
+   [Google Search Console](https://search.google.com/search-console), submit
+   `https://cyberdatacon.com/sitemap.xml`, and do the same in Bing Webmaster Tools.
 
 > First deploy after ADR 0007: the app's `netlify.toml` no longer sets `base = "frontend"`
 > (Netlify must install at the repo root so `@cdc/shared` is linked). If the app's Netlify site

@@ -4,16 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050D1F" />
-    <!-- Each page sets its own title and description (src/usePageMeta.ts). These are the defaults. -->
+    <!-- Each page's title, description, canonical URL and link-preview tags (src/seo.ts).
+         scripts/prerender.mjs replaces everything between these two markers, per page. -->
+    <!--seo-head-->
     <title>CyberDataCon 2027 · Cybersecurity &amp; Data Analytics Conference · Nashville</title>
     <meta name="description" content="CyberDataCon 2027 at Lipscomb University, Nashville: a one-day conference on cybersecurity and data analytics with talks, career booths and networking." />
+    <!--/seo-head-->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Exo+2:wght@600;700;800&family=Orbitron:wght@700;900&display=swap" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -34,8 +34,16 @@
   to = "/tickets"
   status = 301
 
-# Every other path (/about, /speakers...) is a React page.
+[[redirects]]
+  from = "/2025"
+  to = "/past-conferences"
+  status = 301
+
+# 🧠 Every real page (/about, /speakers, /tracks/iot...) is now its own prerendered
+# HTML file (scripts/prerender.mjs, ADR 0008), and Netlify serves a file that exists
+# before it looks at this rule. So anything that reaches this rule is NOT a page:
+# answer with a real 404 status, not a 200 "page" Google would index ("soft 404").
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404

@@ -13,6 +13,7 @@ node_modules/
 .next/
 out/
 dist/
+dist-server/
 
 # Environment secrets (Supabase keys etc.)
 .env
