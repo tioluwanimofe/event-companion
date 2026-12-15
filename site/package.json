@@ -6,7 +6,7 @@
   "description": "cyberdatacon.com 2.0: the public conference website (ADR 0007).",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest"
   },
